@@ -1,184 +1,406 @@
 const terms = [
   {
-    id:"legal-entity", ar:"الكيان القانوني", en:"Legal Entity", category:"Commercial Law",
-    short:"A person or organization recognized by law as an independent unit with legal rights and obligations.",
-    full:"A natural or legal person recognized by law as an independent entity with its own legal rights and obligations. Depending on its legal nature, it may enter into contracts, hold rights, assume obligations, conduct legal and financial activities, and participate in legal transactions and proceedings.",
+    id:"legal-entity",
+    ar:"الكيان القانوني",
+    en:"Legal Entity",
+    category:"القانون التجاري",
+    categoryEn:"Commercial Law",
+    short:"شخص أو منظمة يعترف بها القانون كوحدة مستقلة لها حقوق والتزامات قانونية.",
+    full:"هو شخص طبيعي أو اعتباري يعترف به القانون باعتباره وحدة مستقلة لها حقوق والتزامات قانونية. وبحسب طبيعته القانونية، يمكنه إبرام العقود، واكتساب الحقوق، وتحمل الالتزامات، وممارسة الأنشطة القانونية والمالية، والمشاركة في المعاملات والإجراءات القانونية.",
     keywords:["طبيعة العمل","Nature of business","نوع النشاط","Type of activity"],
     related:["commerce","company","registration"]
   },
+
   {
-    id:"tax-card", ar:"رقم البطاقة الضريبية", en:"Tax Card Number", category:"Commercial Law",
-    short:"A unique identification number issued by the tax authority to identify a taxpayer and track tax obligations.",
-    full:"A unique identification number issued by the tax authority to individuals or companies registered for tax purposes. It is used to identify the taxpayer and track tax obligations and taxable financial transactions, including dealings with tax authorities, tax returns, payments, and procedures connected with taxable activity or income.",
+    id:"tax-card",
+    ar:"رقم البطاقة الضريبية",
+    en:"Tax Card Number",
+    category:"القانون التجاري",
+    categoryEn:"Commercial Law",
+    short:"رقم تعريفي فريد يصدر عن الجهة الضريبية لتحديد هوية الممول ومتابعة التزاماته الضريبية.",
+    full:"هو رقم تعريفي فريد يصدر عن الجهة الضريبية للأفراد أو الشركات المسجلين ضريبيًا، ويستخدم لتحديد هويتهم الضريبية ومتابعة التزاماتهم والمعاملات المالية الخاضعة للضريبة، بما في ذلك التعامل مع الجهات الضريبية وتقديم الإقرارات وسداد المستحقات.",
     keywords:["الرقم الضريبي","Tax number","معرف الضرائب","Tax ID"],
     related:["tax-authority","transactions","obligations"]
   },
+
   {
-    id:"contract", ar:"العقد", en:"Contract", category:"Civil Law",
-    short:"An agreement between parties that creates, changes, or ends legal obligations.",
-    full:"A legally recognized agreement between two or more parties that establishes obligations or rights according to applicable law. Its effect depends on the parties, subject matter, required formalities, and the rules governing the agreement.",
+    id:"contract",
+    ar:"العقد",
+    en:"Contract",
+    category:"القانون المدني",
+    categoryEn:"Civil Law",
+    short:"اتفاق بين طرفين أو أكثر ينشئ أو يعدل أو ينهي حقوقًا والتزامات قانونية.",
+    full:"هو اتفاق معترف به قانونًا بين طرفين أو أكثر ينشئ حقوقًا أو التزامات وفقًا للقانون الواجب التطبيق. ويعتمد أثر العقد على أطرافه وموضوعه والشروط والإجراءات القانونية المنظمة له.",
     keywords:["اتفاق","Agreement","التزام","Obligation"],
     related:["legal-entity","liability","registration"]
   },
+
   {
-    id:"registration", ar:"التسجيل", en:"Registration", category:"Commercial Law",
-    short:"The formal recording of a person, entity, right, or activity with a competent authority.",
-    full:"A formal administrative or legal process through which specified information, rights, activities, or entities are recorded with a competent authority. Registration may establish, evidence, or facilitate recognition of a legal status depending on the applicable rules.",
+    id:"registration",
+    ar:"التسجيل",
+    en:"Registration",
+    category:"القانون التجاري",
+    categoryEn:"Commercial Law",
+    short:"إجراء رسمي يتم من خلاله قيد شخص أو كيان أو حق أو نشاط لدى جهة مختصة.",
+    full:"هو إجراء إداري أو قانوني رسمي يتم من خلاله تسجيل معلومات أو حقوق أو أنشطة أو كيانات معينة لدى جهة مختصة. وقد يترتب على التسجيل إثبات أو إنشاء أو تسهيل الاعتراف بوضع قانوني وفقًا للقواعد المعمول بها.",
     keywords:["قيد","Record","سجل","Register"],
     related:["legal-entity","tax-card","company"]
   },
+
   {
-    id:"liability", ar:"المسؤولية القانونية", en:"Legal Liability", category:"Civil Law",
-    short:"The legal responsibility for an act, omission, damage, or obligation under applicable law.",
-    full:"A legal responsibility that may arise when a person or entity is required by law to answer for an act, omission, damage, or breach of an obligation. The consequences depend on the applicable legal rules and circumstances.",
+    id:"liability",
+    ar:"المسؤولية القانونية",
+    en:"Legal Liability",
+    category:"القانون المدني",
+    categoryEn:"Civil Law",
+    short:"المسؤولية القانونية عن فعل أو امتناع أو ضرر أو إخلال بالتزام وفقًا للقانون.",
+    full:"هي مسؤولية قانونية قد تنشأ عندما يكون الشخص أو الكيان ملزمًا قانونًا بالمساءلة عن فعل أو امتناع أو ضرر أو إخلال بالتزام. وتختلف الآثار القانونية بحسب القواعد والظروف المطبقة.",
     keywords:["مسؤولية","Responsibility","تعويض","Compensation"],
     related:["contract","legal-entity","obligations"]
   },
+
   {
-    id:"power-of-attorney", ar:"التوكيل", en:"Power of Attorney", category:"Procedural Law",
-    short:"A legal authorization allowing one person to act on behalf of another within specified powers.",
-    full:"A legal authorization by which one person grants another person authority to perform specified acts or represent them within the scope of the authorization. The extent and effect of the authority depend on its wording and applicable law.",
+    id:"power-of-attorney",
+    ar:"التوكيل",
+    en:"Power of Attorney",
+    category:"القانون الإجرائي",
+    categoryEn:"Procedural Law",
+    short:"تفويض قانوني يسمح لشخص بالتصرف نيابة عن شخص آخر في حدود صلاحيات محددة.",
+    full:"هو تفويض قانوني يمنح بموجبه شخص شخصًا آخر سلطة القيام بأعمال محددة أو تمثيله في حدود الصلاحيات الممنوحة له. ويتحدد نطاق وآثار هذه السلطة وفقًا لنص التوكيل والقانون الواجب التطبيق.",
     keywords:["وكالة","Agency","تفويض","Authorization"],
     related:["legal-entity","contract","registration"]
   },
+
   {
-    id:"plaintiff", ar:"المدعي", en:"Plaintiff", category:"Procedural Law",
-    short:"The party who brings a civil or other legal claim before a competent court.",
-    full:"The party who initiates a legal proceeding by presenting a claim or seeking a remedy before a competent court or authority. The precise terminology and procedural role can vary according to the type of proceeding.",
+    id:"plaintiff",
+    ar:"المدعي",
+    en:"Plaintiff",
+    category:"القانون الإجرائي",
+    categoryEn:"Procedural Law",
+    short:"الطرف الذي يرفع دعوى أو مطالبة قانونية أمام المحكمة أو الجهة المختصة.",
+    full:"هو الطرف الذي يبدأ إجراءً قانونيًا من خلال تقديم مطالبة أو طلب الحصول على حماية أو تعويض أمام محكمة أو جهة مختصة. وقد يختلف المصطلح والدور الإجرائي بحسب نوع الدعوى والإجراء.",
     keywords:["صاحب الدعوى","Claimant","دعوى","Claim"],
     related:["defendant","judgment","evidence"]
   },
+
   {
-    id:"defendant", ar:"المدعى عليه", en:"Defendant", category:"Procedural Law",
-    short:"The party against whom a legal claim or proceeding is brought.",
-    full:"The party named in a legal proceeding against whom a claim, request, or allegation is made. The defendant may respond to the claim and exercise procedural rights available under the applicable rules.",
+    id:"defendant",
+    ar:"المدعى عليه",
+    en:"Defendant",
+    category:"القانون الإجرائي",
+    categoryEn:"Procedural Law",
+    short:"الطرف الذي توجه إليه دعوى أو مطالبة أو إجراء قانوني.",
+    full:"هو الطرف الذي توجه ضده دعوى أو مطالبة أو ادعاء في إجراء قانوني. ويجوز له الرد على الدعوى وممارسة الحقوق والإجراءات المتاحة له وفقًا للقواعد القانونية المعمول بها.",
     keywords:["طرف الدعوى","Party","رد","Response"],
     related:["plaintiff","judgment","evidence"]
   },
+
   {
-    id:"evidence", ar:"الدليل", en:"Evidence", category:"Procedural Law",
-    short:"Information or material presented to support or challenge a fact or legal claim.",
-    full:"Information, documents, testimony, or other admissible material used in a legal proceeding to establish, support, or challenge facts relevant to the dispute. Rules on admissibility and weight depend on the applicable procedure.",
+    id:"evidence",
+    ar:"الدليل",
+    en:"Evidence",
+    category:"القانون الإجرائي",
+    categoryEn:"Procedural Law",
+    short:"معلومات أو مواد تقدم لإثبات أو دعم أو تحدي واقعة أو مطالبة قانونية.",
+    full:"هو المعلومات أو المستندات أو الشهادات أو غيرها من المواد التي يمكن تقديمها في إجراء قانوني لإثبات أو دعم أو تحدي وقائع مرتبطة بالنزاع. وتختلف قواعد قبول الأدلة وتقدير قيمتها بحسب الإجراءات المطبقة.",
     keywords:["إثبات","Proof","مستند","Document"],
     related:["plaintiff","defendant","judgment"]
   },
+
   {
-    id:"judgment", ar:"الحكم القضائي", en:"Judgment", category:"Procedural Law",
-    short:"A formal decision issued by a competent court resolving a matter before it.",
-    full:"A formal decision issued by a competent court in a proceeding. A judgment may determine rights, obligations, claims, or other matters placed before the court, subject to applicable procedural and substantive rules.",
+    id:"judgment",
+    ar:"الحكم القضائي",
+    en:"Judgment",
+    category:"القانون الإجرائي",
+    categoryEn:"Procedural Law",
+    short:"قرار رسمي يصدر عن محكمة مختصة للفصل في مسألة معروضة عليها.",
+    full:"هو قرار رسمي يصدر عن محكمة مختصة في إطار إجراء قضائي. وقد يحدد الحكم حقوق الأطراف أو التزاماتهم أو يفصل في المطالبات والمسائل المعروضة على المحكمة وفقًا للقواعد الموضوعية والإجرائية المطبقة.",
     keywords:["قرار قضائي","Court decision","قضاء","Court"],
     related:["plaintiff","defendant","evidence"]
   },
+
   {
-    id:"tax-authority", ar:"الجهاز الضريبي", en:"Tax Authority", category:"Tax Law",
-    short:"The competent public authority responsible for administering and enforcing tax rules.",
-    full:"The competent public authority responsible for administering tax legislation, receiving required filings, collecting taxes, and carrying out tax-related procedures within its legal mandate.",
+    id:"tax-authority",
+    ar:"الجهاز الضريبي",
+    en:"Tax Authority",
+    category:"القانون الضريبي",
+    categoryEn:"Tax Law",
+    short:"الجهة العامة المختصة بإدارة وتطبيق القواعد والأنظمة الضريبية.",
+    full:"هي الجهة العامة المختصة بإدارة التشريعات الضريبية، واستلام الإقرارات المطلوبة، وتحصيل الضرائب، وتنفيذ الإجراءات المرتبطة بالضرائب في حدود اختصاصها القانوني.",
     keywords:["الضرائب","Tax administration","مصلحة الضرائب","Tax office"],
     related:["tax-card","transactions","obligations"]
   },
+
   {
-    id:"obligations", ar:"الالتزامات", en:"Obligations", category:"Civil Law",
-    short:"Legal duties that require a person or entity to perform, give, or refrain from an act.",
-    full:"Legal duties owed by one party to another or imposed by law. An obligation may require a person or entity to give something, perform an act, or refrain from an act, with consequences determined by applicable law.",
+    id:"obligations",
+    ar:"الالتزامات",
+    en:"Obligations",
+    category:"القانون المدني",
+    categoryEn:"Civil Law",
+    short:"واجبات قانونية تلزم شخصًا أو كيانًا بالقيام بفعل أو تقديم شيء أو الامتناع عن فعل.",
+    full:"هي واجبات قانونية تقع على عاتق شخص أو كيان تجاه طرف آخر أو يفرضها القانون، وقد تتطلب تقديم شيء أو تنفيذ عمل أو الامتناع عن عمل، وتحدد آثارها وفقًا للقانون الواجب التطبيق.",
     keywords:["واجبات","Duties","حق","Right"],
     related:["contract","liability","legal-entity"]
   },
 
+  /* =========================
+     NEW DEMO TERMS
+     ========================= */
+
   {
-    id:"delegation", ar:"التفويض", en:"Delegation", category:"Administrative Law",
-    short:"The assignment of specific tasks or responsibilities to another party while the delegating party retains ultimate responsibility.",
-    full:"The act of assigning another party, such as an employee, agent, or subcontractor, to perform specific tasks, duties, or responsibilities on behalf of the delegating party, while the delegating party retains ultimate responsibility and accountability for the delegated work.",
+    id:"commercial-agent",
+    ar:"وكيل تجاري",
+    en:"Commercial Agent",
+    category:"القانون التجاري",
+    categoryEn:"Commercial Law",
+    short:"وكيل يقوم بتمثيل الموكل في الأعمال والمعاملات التجارية مثل البيع والشراء.",
+    full:"هو شخص أو جهة تقوم بتمثيل الموكل في بعض الأعمال أو المعاملات التجارية، مثل عمليات البيع والشراء، وفقًا للصلاحيات والالتزامات المحددة في علاقة الوكالة والقواعد القانونية ذات الصلة.",
+    keywords:["وكالة تجارية","Commercial Agency","وكيل","Agent"],
+    related:["contract","delegation"]
+  },
+
+  {
+    id:"duty-to-notify",
+    ar:"واجب الإخطار",
+    en:"Duty to Notify",
+    category:"القانون التجاري",
+    categoryEn:"Commercial Law",
+    short:"التزام بإبلاغ الطرف الآخر بالمعلومات أو الوقائع المهمة المتعلقة بالعلاقة القانونية.",
+    full:"هو التزام قانوني أو تعاقدي بإبلاغ الطرف الآخر بالمعلومات أو الوقائع المهمة التي قد تؤثر في العلاقة القانونية أو تنفيذ الالتزامات، وذلك وفقًا للقانون أو الشروط المتفق عليها.",
+    keywords:["الإخطار","Notification","الإبلاغ","Notice"],
+    related:["commercial-agent","confidentiality","obligations"]
+  },
+
+  {
+    id:"confidentiality",
+    ar:"السرية",
+    en:"Confidentiality",
+    category:"القانون المدني",
+    categoryEn:"Civil Law",
+    short:"التزام بعدم إفشاء المعلومات السرية التي يتم الحصول عليها في إطار علاقة قانونية أو تعاقدية.",
+    full:"هي التزام بالحفاظ على سرية المعلومات وعدم إفشائها أو استخدامها بصورة غير مصرح بها، خاصة عندما يتم الحصول عليها في إطار علاقة تعاقدية أو مهنية أو قانونية.",
+    keywords:["معلومات سرية","Confidential Information","عدم الإفشاء","Non-disclosure"],
+    related:["contract","duty-to-notify","obligations"]
+  },
+
+  {
+    id:"contract-term",
+    ar:"مدة العقد",
+    en:"Contract Term",
+    category:"القانون المدني",
+    categoryEn:"Civil Law",
+    short:"الفترة الزمنية التي يظل خلالها العقد ساري المفعول.",
+    full:"هي الفترة الزمنية التي يظل خلالها العقد نافذًا وفقًا للشروط المتفق عليها بين الأطراف. وقد تتضمن مدة محددة أو شروطًا تتعلق بالتجديد أو انتهاء العقد.",
+    keywords:["مدة التعاقد","Contract Duration","تجديد العقد","Contract Renewal"],
+    related:["contract","contract-renewal","obligations"]
+  },
+
+  {
+    id:"competent-jurisdiction",
+    ar:"الاختصاص القضائي",
+    en:"Competent Jurisdiction",
+    category:"القانون الإداري",
+    categoryEn:"Administrative Law",
+    short:"المحكمة أو الجهة القضائية المختصة قانونًا بنظر نزاع أو مسألة معينة.",
+    full:"هو الاختصاص الذي يحدد المحكمة أو الجهة القضائية التي تملك قانونًا سلطة نظر نزاع أو مسألة معينة والفصل فيها، وفقًا لقواعد الاختصاص ونوع النزاع والأطراف والظروف ذات الصلة.",
+    keywords:["اختصاص المحكمة","Court Jurisdiction","مكان التقاضي","Litigation Venue"],
+    related:["judgment","plaintiff","defendant"]
+  },
+
+  {
+    id:"delegation",
+    ar:"التفويض",
+    en:"Delegation",
+    category:"القانون الإداري",
+    categoryEn:"Administrative Law",
+    short:"تكليف طرف آخر بأداء مهام أو مسؤوليات محددة نيابة عن الطرف المفوض.",
+    full:"هو تكليف طرف آخر، مثل موظف أو وكيل أو متعهد، بأداء مهام أو واجبات أو مسؤوليات محددة نيابة عن الطرف المفوض، وفقًا للصلاحيات والحدود المقررة قانونًا أو تعاقديًا.",
     keywords:["الإنابة","Authorization","التكليف","Assignment"],
-    related:["power-of-attorney","obligations","legal-entity"]
+    related:["power-of-attorney","obligations"]
   },
+
   {
-    id:"quality-control", ar:"مراقبة الجودة", en:"Quality Control", category:"Commercial Law",
-    short:"The process of checking whether work complies with specified contractual standards and requirements.",
-    full:"The process of verifying that completed work complies with the specifications and standards set out in a contract through inspections, testing, and other control procedures, including identifying and addressing defects or non-compliance.",
+    id:"quality-control",
+    ar:"مراقبة الجودة",
+    en:"Quality Control",
+    category:"القانون التجاري",
+    categoryEn:"Commercial Law",
+    short:"عملية التحقق من مطابقة الأعمال أو المنتجات للمواصفات والمعايير المحددة.",
+    full:"هي عملية التحقق من مطابقة الأعمال أو المنتجات أو الخدمات للمواصفات والمعايير المحددة، من خلال الفحص والاختبارات والإجراءات الرقابية اللازمة لاكتشاف حالات عدم المطابقة ومعالجتها.",
     keywords:["ضبط الجودة","Quality Assurance","التأكد من الجودة","Quality Verification"],
-    related:["contract","obligations","registration"]
+    related:["contract","obligations"]
   },
+
   {
-    id:"termination", ar:"فسخ العقد", en:"Termination", category:"Civil Law",
-    short:"The legal ending of a contract before its full execution, according to the contract and applicable law.",
-    full:"The legal ending of a contract before its full execution, whether by agreement of the parties or because of a breach of contractual obligations, in accordance with the terms of the contract and applicable law.",
+    id:"termination",
+    ar:"فسخ العقد",
+    en:"Contract Termination",
+    category:"القانون المدني",
+    categoryEn:"Civil Law",
+    short:"إنهاء العلاقة التعاقدية وفقًا للشروط المتفق عليها والقواعد القانونية المطبقة.",
+    full:"هو إنهاء العلاقة التعاقدية وفقًا للشروط والأحكام المنصوص عليها في العقد والقواعد القانونية المطبقة، وقد يرتبط باتفاق الأطراف أو بوجود سبب قانوني أو إخلال بالتزامات تعاقدية بحسب الحالة.",
     keywords:["إنهاء العقد","Contract Termination","إنهاء التعاقد","Termination of Agreement"],
     related:["contract","liability","obligations"]
   },
+
   {
-    id:"commercial-agent", ar:"وكيل تجاري", en:"Commercial Agent", category:"Commercial Law",
-    short:"An agent who represents a principal in commercial transactions, including sales and purchases.",
-    full:"A person or entity acting on behalf of a principal in commercial transactions, such as negotiating or carrying out sales and purchases, within the authority granted to the agent.",
-    keywords:["وكالة تجارية","Commercial Agency","سمسار","Broker"],
-    related:["contract","power-of-attorney","legal-entity"]
+    id:"transactions",
+    ar:"المعاملات",
+    en:"Transactions",
+    category:"القانون التجاري",
+    categoryEn:"Commercial Law",
+    short:"الأعمال أو العمليات القانونية أو المالية التي تتم بين الأطراف.",
+    full:"هي الأعمال أو العمليات التي تتم بين شخصين أو أكثر، وقد تكون ذات طبيعة قانونية أو مالية أو تجارية، وتخضع للقواعد والشروط المنظمة لنوع المعاملة المعنية.",
+    keywords:["معاملة","Deal","عملية","Operation"],
+    related:["contract","legal-entity","tax-card"]
   },
+
   {
-    id:"duty-to-notify", ar:"واجب الإخطار", en:"Duty to Notify", category:"Commercial Law",
-    short:"An obligation to inform the relevant party of important information related to a legal or commercial relationship.",
-    full:"An obligation of a party, such as an agent, to inform the other party of important information relevant to the legal or commercial relationship, subject to the applicable agreement and legal rules.",
-    keywords:["الشفافية","Transparency","الإفصاح","Disclosure"],
-    related:["commercial-agent","obligations","contract"]
+    id:"company",
+    ar:"الشركة",
+    en:"Company",
+    category:"القانون التجاري",
+    categoryEn:"Commercial Law",
+    short:"كيان ينشأ وفقًا للقانون لممارسة نشاط أو تحقيق غرض محدد.",
+    full:"هي كيان ينشأ وفقًا للقواعد القانونية المنظمة للشركات لممارسة نشاط أو تحقيق غرض معين، وتحدد طبيعته القانونية حقوق الشركاء أو المساهمين والتزاماتهم ومسؤولية الشركة.",
+    keywords:["شركات","Companies","شركة تجارية","Commercial Company"],
+    related:["legal-entity","registration","commercial-agent"]
   },
+
   {
-    id:"confidentiality", ar:"السرية", en:"Confidentiality", category:"Civil Law",
-    short:"The obligation to protect confidential information from unauthorized disclosure or use.",
-    full:"An obligation to keep confidential information protected from unauthorized disclosure or use. The scope of confidentiality may depend on the agreement, the nature of the information, and applicable law.",
-    keywords:["واجب الولاء","Duty of Loyalty","علاقة محل الثقة","Fiduciary Relationship"],
-    related:["contract","obligations","commercial-agent"]
+    id:"commerce",
+    ar:"التجارة",
+    en:"Commerce",
+    category:"القانون التجاري",
+    categoryEn:"Commercial Law",
+    short:"نشاط يتعلق بتبادل السلع أو الخدمات والمعاملات ذات الطابع التجاري.",
+    full:"تشير التجارة إلى الأنشطة والمعاملات المتعلقة بتبادل السلع أو الخدمات، وما يرتبط بها من أعمال وعمليات تجارية تخضع للقواعد القانونية المنظمة للنشاط التجاري.",
+    keywords:["نشاط تجاري","Commercial Activity","أعمال تجارية","Business"],
+    related:["company","commercial-agent","transactions"]
   },
+
   {
-    id:"contract-term", ar:"مدة العقد", en:"Contract Term", category:"Civil Law",
-    short:"The period during which a contract remains valid and its obligations apply.",
-    full:"The period during which a contract remains in force and the rights and obligations established by it generally apply, subject to its terms and applicable law.",
-    keywords:["تجديد العقد","Contract Renewal","انتهاء العقد","Contract Expiration","مدة الالتزام","Obligation Period"],
-    related:["contract","termination","obligations"]
-  },
-  {
-    id:"competent-jurisdiction", ar:"الاختصاص القضائي", en:"Competent Jurisdiction", category:"Administrative Law",
-    short:"The court or judicial authority legally competent to hear a particular dispute.",
-    full:"The court or judicial authority that has legal competence to hear and determine a particular dispute, based on applicable rules governing jurisdiction and the subject matter or circumstances of the case.",
-    keywords:["النزاع القضائي","Legal Dispute","مكان التقاضي","Litigation Venue","التحكيم الدولي","International Arbitration"],
-    related:["plaintiff","defendant","judgment"]
+    id:"breach-of-contract",
+    ar:"الإخلال بالعقد",
+    en:"Breach of Contract",
+    category:"القانون المدني",
+    categoryEn:"Civil Law",
+    short:"عدم تنفيذ أحد الأطراف لالتزام تعاقدي وفقًا لما تم الاتفاق عليه.",
+    full:"هو عدم تنفيذ أحد أطراف العقد لالتزام تعاقدي أو تنفيذه بطريقة لا تتفق مع الشروط المتفق عليها، وقد تترتب عليه آثار أو وسائل قانونية بحسب العقد والقانون المطبق.",
+    keywords:["إخلال بالتعاقد","Contract Breach","عدم التنفيذ","Non-performance"],
+    related:["contract","termination","liability"]
   }
 ];
 
+
+/* =========================
+   STATE
+   ========================= */
+
 const state = {
   query:"",
-  category:"All",
-  letter:"All",
+  category:"الكل",
+  letter:"الكل",
   sort:"az",
-  lang:"en",
   current:null
 };
+
+
+/* =========================
+   HELPERS
+   ========================= */
 
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 
 function normalize(v){
-  return String(v).toLocaleLowerCase("ar-EG").normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();
+  return String(v || "")
+    .toLocaleLowerCase("ar-EG")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g,"")
+    .replace(/[أإآ]/g,"ا")
+    .replace(/ة/g,"ه")
+    .replace(/ى/g,"ي")
+    .trim();
 }
 
+
+/* =========================
+   CATEGORIES
+   ========================= */
+
 function getCategories(){
-  return ["All", ...new Set(terms.map(t=>t.category))];
+  return [
+    {
+      ar:"الكل",
+      en:"All"
+    },
+    {
+      ar:"القانون التجاري",
+      en:"Commercial Law"
+    },
+    {
+      ar:"القانون المدني",
+      en:"Civil Law"
+    },
+    {
+      ar:"القانون الإداري",
+      en:"Administrative Law"
+    },
+    {
+      ar:"القانون الإجرائي",
+      en:"Procedural Law"
+    },
+    {
+      ar:"القانون الضريبي",
+      en:"Tax Law"
+    }
+  ];
 }
+
+function getCategory(t){
+  return `${t.category} ${t.categoryEn}`;
+}
+
+
+/* =========================
+   LOCAL STORAGE
+   ========================= */
 
 function saveRecent(id){
   if(!id) return;
 
-  let list = JSON.parse(localStorage.getItem("elpRecent") || "[]");
-  list = [id, ...list.filter(x=>x!==id)].slice(0,8);
-  localStorage.setItem("elpRecent", JSON.stringify(list));
+  let list = JSON.parse(
+    localStorage.getItem("elpRecent") || "[]"
+  );
+
+  list = [
+    id,
+    ...list.filter(x=>x!==id)
+  ].slice(0,8);
+
+  localStorage.setItem(
+    "elpRecent",
+    JSON.stringify(list)
+  );
 }
 
 function getRecent(){
-  return JSON.parse(localStorage.getItem("elpRecent") || "[]")
-    .map(id=>terms.find(t=>t.id===id))
-    .filter(Boolean);
+  return JSON.parse(
+    localStorage.getItem("elpRecent") || "[]"
+  )
+  .map(id=>terms.find(t=>t.id===id))
+  .filter(Boolean);
 }
 
 function getFavorites(){
-  const ids = JSON.parse(localStorage.getItem("elpFavorites") || "[]");
-  return ids.map(id=>terms.find(t=>t.id===id)).filter(Boolean);
+  const ids = JSON.parse(
+    localStorage.getItem("elpFavorites") || "[]"
+  );
+
+  return ids
+    .map(id=>terms.find(t=>t.id===id))
+    .filter(Boolean);
 }
 
 function isFavorite(id){
@@ -186,209 +408,527 @@ function isFavorite(id){
 }
 
 function toggleFavorite(id){
-  let ids = JSON.parse(localStorage.getItem("elpFavorites") || "[]");
-  ids = ids.includes(id) ? ids.filter(x=>x!==id) : [id,...ids];
+  let ids = JSON.parse(
+    localStorage.getItem("elpFavorites") || "[]"
+  );
 
-  localStorage.setItem("elpFavorites", JSON.stringify(ids));
+  ids = ids.includes(id)
+    ? ids.filter(x=>x!==id)
+    : [id,...ids];
+
+  localStorage.setItem(
+    "elpFavorites",
+    JSON.stringify(ids)
+  );
 
   renderResults();
   renderFeatured();
   renderRecent();
   renderFavorites();
 
-  if(state.current) renderDetail(state.current);
+  if(state.current){
+    renderDetail(state.current);
+  }
 }
 
+
+/* =========================
+   TERM CARD
+   ========================= */
+
 function card(t){
-  return `<article class="term-card">
-    <div class="term-top">
-      <div>
-        <div class="term-ar" dir="rtl">${t.ar}</div>
-        <div class="term-en">${t.en}</div>
+  return `
+    <article class="term-card">
+
+      <div class="term-top">
+
+        <div>
+          <div class="term-ar" dir="rtl">
+            ${t.ar}
+          </div>
+
+          <div class="term-en">
+            ${t.en}
+          </div>
+        </div>
+
+        <span class="category-pill">
+          ${t.category}
+        </span>
+
       </div>
-      <span class="category-pill">${t.category}</span>
-    </div>
 
-    <p class="term-short">${t.short}</p>
+      <p class="term-short">
+        ${t.short}
+      </p>
 
-    <div class="card-actions">
-      <button class="open-term" data-open="${t.id}">View full definition →</button>
-      <button class="star ${isFavorite(t.id) ? "saved":""}" data-fav="${t.id}" title="Save term">
-        ${isFavorite(t.id) ? "★":"☆"}
-      </button>
-    </div>
-  </article>`;
+      <div class="card-actions">
+
+        <button
+          class="open-term"
+          data-open="${t.id}">
+          View full definition →
+        </button>
+
+        <button
+          class="star ${isFavorite(t.id) ? "saved":""}"
+          data-fav="${t.id}"
+          title="Save term">
+          ${isFavorite(t.id) ? "★":"☆"}
+        </button>
+
+      </div>
+
+    </article>
+  `;
 }
 
 function bindCards(){
+
   $$("[data-open]").forEach(btn=>{
-    btn.onclick=()=>openTerm(btn.dataset.open);
+    btn.onclick=()=>{
+      openTerm(btn.dataset.open);
+    };
   });
 
   $$("[data-fav]").forEach(btn=>{
-    btn.onclick=()=>toggleFavorite(btn.dataset.fav);
+    btn.onclick=()=>{
+      toggleFavorite(btn.dataset.fav);
+    };
   });
+
 }
+
+
+/* =========================
+   HOME CATEGORY CARDS
+   ========================= */
 
 function renderCategoryCards(){
+
   const labels = [
-    ["Commercial Law","01","Companies, registration & business"],
-    ["Civil Law","02","Contracts, duties & liability"],
-    ["Procedural Law","03","Claims, courts & evidence"],
-    ["Tax Law","04","Tax administration & obligations"],
-    ["Administrative Law","05","Public administration & authority"]
+    ["القانون التجاري","01","Commercial Law","Companies, registration & business"],
+    ["القانون المدني","02","Civil Law","Contracts, duties & liability"],
+    ["القانون الإجرائي","03","Procedural Law","Claims, courts & evidence"],
+    ["القانون الضريبي","04","Tax Law","Tax administration & obligations"]
   ];
 
-  $("#categoryCards").innerHTML = labels.map(([name,note,desc])=>`
-    <div class="category-card" data-category-card="${name}">
-      <div class="category-icon">${note}</div>
-      <h3>${name}</h3>
-      <p>${desc}</p>
-    </div>
-  `).join("");
+  $("#categoryCards").innerHTML = labels.map(
+    ([name,note,en,desc])=>`
 
-  $$("[data-category-card]").forEach(c=>c.onclick=()=>{
-    state.category=c.dataset.categoryCard;
-    state.letter="All";
-    state.query="";
-    $("#searchInput").value="";
-    location.hash="dictionary";
-    renderFilters();
-    renderResults();
-  });
-}
+      <div
+        class="category-card"
+        data-category-card="${name}">
 
-function renderFeatured(){
-  $("#featuredTerms").innerHTML = terms.slice(0,3).map(card).join("");
-  bindCards();
-}
+        <div class="category-icon">
+          ${note}
+        </div>
 
-function renderFilters(){
-  $("#categoryFilters").innerHTML = getCategories().map(c=>
-    `<button class="cat-btn ${state.category===c?"active":""}" data-cat="${c}">${c}</button>`
+        <h3>${name}</h3>
+
+        <p>
+          ${en} · ${desc}
+        </p>
+
+      </div>
+
+    `
   ).join("");
 
-  $$("[data-cat]").forEach(b=>b.onclick=()=>{
-    state.category=b.dataset.cat;
-    state.letter="All";
-    renderFilters();
-    renderResults();
+  $$("[data-category-card]").forEach(c=>{
+
+    c.onclick=()=>{
+
+      state.category=c.dataset.categoryCard;
+      state.letter="الكل";
+      state.query="";
+
+      $("#searchInput").value="";
+
+      location.hash="dictionary";
+
+      renderFilters();
+      renderResults();
+
+    };
+
   });
 
+}
+
+
+/* =========================
+   FEATURED
+   ========================= */
+
+function renderFeatured(){
+
+  $("#featuredTerms").innerHTML =
+    terms.slice(0,3).map(card).join("");
+
+  bindCards();
+
+}
+
+
+/* =========================
+   FILTERS
+   ========================= */
+
+function renderFilters(){
+
+  const categories = getCategories();
+
+  $("#categoryFilters").innerHTML =
+    categories.map(c=>`
+
+      <button
+        class="cat-btn ${
+          state.category===c.ar ? "active":""
+        }"
+        data-cat="${c.ar}">
+
+        ${c.ar}
+
+      </button>
+
+    `).join("");
+
+  $$("[data-cat]").forEach(b=>{
+
+    b.onclick=()=>{
+
+      state.category=b.dataset.cat;
+
+      state.letter="الكل";
+
+      renderFilters();
+      renderResults();
+
+    };
+
+  });
+
+
+  /*
+   * Arabic alphabet
+   */
+
   const letters = [
-    "All",
-    "ا","ب","ت","ث","ج","ح","خ",
+    "الكل",
+    "أ","ب","ت","ث","ج","ح","خ",
     "د","ذ","ر","ز","س","ش","ص","ض",
     "ط","ظ","ع","غ","ف","ق","ك","ل",
     "م","ن","ه","و","ي"
   ];
 
-  $("#alphabet").innerHTML = letters.map(l=>
-    `<button class="letter-btn ${state.letter===l?"active":""}" data-letter="${l}">${l}</button>`
-  ).join("");
+  $("#alphabet").innerHTML =
+    letters.map(l=>`
 
-  $$("[data-letter]").forEach(b=>b.onclick=()=>{
-    state.letter=b.dataset.letter;
-    renderAlphabet();
-    renderResults();
+      <button
+        class="letter-btn ${
+          state.letter===l ? "active":""
+        }"
+        data-letter="${l}">
+
+        ${l}
+
+      </button>
+
+    `).join("");
+
+  $$("[data-letter]").forEach(b=>{
+
+    b.onclick=()=>{
+
+      state.letter=b.dataset.letter;
+
+      renderAlphabet();
+      renderResults();
+
+    };
+
   });
+
 }
 
+
 function renderAlphabet(){
+
   $$(".letter-btn").forEach(b=>{
-    b.classList.toggle("active",b.dataset.letter===state.letter);
+
+    b.classList.toggle(
+      "active",
+      b.dataset.letter===state.letter
+    );
+
   });
+
+}
+
+
+/* =========================
+   ARABIC LETTER MATCH
+   ========================= */
+
+function getArabicFirstLetter(text){
+
+  const value = String(text || "").trim();
+
+  if(!value) return "";
+
+  const first = value.charAt(0);
+
+  const map = {
+    "أ":"أ",
+    "إ":"أ",
+    "آ":"أ",
+    "ا":"أ",
+    "ب":"ب",
+    "ت":"ت",
+    "ث":"ث",
+    "ج":"ج",
+    "ح":"ح",
+    "خ":"خ",
+    "د":"د",
+    "ذ":"ذ",
+    "ر":"ر",
+    "ز":"ز",
+    "س":"س",
+    "ش":"ش",
+    "ص":"ص",
+    "ض":"ض",
+    "ط":"ط",
+    "ظ":"ظ",
+    "ع":"ع",
+    "غ":"غ",
+    "ف":"ف",
+    "ق":"ق",
+    "ك":"ك",
+    "ل":"ل",
+    "م":"م",
+    "ن":"ن",
+    "ه":"ه",
+    "ة":"ه",
+    "و":"و",
+    "ي":"ي",
+    "ى":"ي"
+  };
+
+  return map[first] || first;
 }
 
 function matchesLetter(t){
-  if(state.letter==="All") return true;
 
-  return normalize(t.ar).startsWith(normalize(state.letter));
+  if(state.letter==="الكل"){
+    return true;
+  }
+
+  return getArabicFirstLetter(t.ar) === state.letter;
+}
+
+
+/* =========================
+   SEARCH
+   ========================= */
+
+function categoryMatches(t){
+
+  if(state.category==="الكل"){
+    return true;
+  }
+
+  return normalize(t.category) ===
+           normalize(state.category)
+      ||
+         normalize(t.categoryEn) ===
+           normalize(state.category);
+
 }
 
 function filteredTerms(){
+
   const q=normalize(state.query);
 
   let list=terms.filter(t=>{
+
+    /*
+     * Search through:
+     * Arabic term
+     * English term
+     * definitions
+     * keywords
+     * related category Arabic
+     * related category English
+     */
+
     const hay=[
       t.ar,
       t.en,
       t.short,
       t.full,
+      t.category,
+      t.categoryEn,
       ...t.keywords
-    ].map(normalize).join(" ");
+    ]
+    .map(normalize)
+    .join(" ");
 
-    return (!q || hay.includes(q)) &&
-      (state.category==="All" || t.category===state.category) &&
-      matchesLetter(t);
+    return (
+      !q ||
+      hay.includes(q)
+    )
+
+    &&
+
+    categoryMatches(t)
+
+    &&
+
+    matchesLetter(t);
+
   });
 
+
   list.sort((a,b)=>{
-    const x=a.en.toLowerCase();
-    const y=b.en.toLowerCase();
+
+    const x=normalize(a.ar);
+    const y=normalize(b.ar);
 
     return state.sort==="az"
-      ? x.localeCompare(y)
-      : y.localeCompare(x);
+      ? x.localeCompare(y,"ar")
+      : y.localeCompare(x,"ar");
+
   });
 
   return list;
+
 }
 
+
+/* =========================
+   SIMILAR SEARCH
+   ========================= */
+
 function similarTerms(q){
+
   const nq=normalize(q);
 
   if(!nq) return [];
 
-  const tokens=nq.split(/\s+/).filter(Boolean);
+  const tokens=nq
+    .split(/\s+/)
+    .filter(Boolean);
 
   return terms.map(t=>{
+
     const hay=normalize([
       t.ar,
       t.en,
+      t.category,
+      t.categoryEn,
       ...t.keywords
     ].join(" "));
 
     let score=0;
 
     tokens.forEach(tok=>{
-      if(hay.includes(tok)) score+=2;
+      if(hay.includes(tok)){
+        score+=2;
+      }
     });
 
-    if(normalize(t.en).startsWith(nq)) score+=3;
+    if(normalize(t.ar).startsWith(nq)){
+      score+=3;
+    }
 
-    return {t,score};
+    if(normalize(t.en).startsWith(nq)){
+      score+=3;
+    }
+
+    if(normalize(t.category).includes(nq)){
+      score+=4;
+    }
+
+    if(normalize(t.categoryEn).includes(nq)){
+      score+=4;
+    }
+
+    return {
+      t,
+      score
+    };
+
   })
   .filter(x=>x.score>0)
   .sort((a,b)=>b.score-a.score)
   .slice(0,4)
   .map(x=>x.t);
+
 }
 
+
+/* =========================
+   RESULTS
+   ========================= */
+
 function renderResults(){
+
   const list=filteredTerms();
 
   $("#resultCount").textContent=
     `${list.length} term${list.length===1?"":"s"}`;
 
   $("#activeFilterText").textContent=[
-    state.category!=="All"?state.category:"",
-    state.letter!=="All"?`Letter ${state.letter}`:"",
-    state.query?`Search: "${state.query}"`:""
+
+    state.category!=="الكل"
+      ? state.category
+      : "",
+
+    state.letter!=="الكل"
+      ? `حرف ${state.letter}`
+      : "",
+
+    state.query
+      ? `Search: "${state.query}"`
+      : ""
+
   ]
   .filter(Boolean)
   .join(" • ");
 
-  $("#resultsGrid").innerHTML=list.map(card).join("");
+
+  $("#resultsGrid").innerHTML =
+    list.map(card).join("");
 
   bindCards();
 
-  const exact=terms.some(t=>
-    normalize(t.en)===normalize(state.query) ||
-    normalize(t.ar)===normalize(state.query)
+
+  /*
+   * Exact match
+   */
+
+  const exact = terms.some(t=>
+
+    normalize(t.en) === normalize(state.query)
+
+    ||
+
+    normalize(t.ar) === normalize(state.query)
+
+    ||
+
+    normalize(t.category) === normalize(state.query)
+
+    ||
+
+    normalize(t.categoryEn) === normalize(state.query)
+
   );
 
+
   const box=$("#noExactMatch");
+
 
   if(state.query && !exact){
 
@@ -399,45 +939,82 @@ function renderResults(){
       box.classList.remove("hidden");
 
       box.innerHTML=`
-        <strong>No exact match found.</strong>
+
+        <strong>
+          No exact match found.
+        </strong>
+
         <span>
           Here are some terms that may be related to
           “${escapeHtml(state.query)}”:
-          ${similar.map(t=>
-            `<button class="related-link" data-open="${t.id}">
+
+          ${similar.map(t=>`
+
+            <button
+              class="related-link"
+              data-open="${t.id}">
+
               ${escapeHtml(t.en)}
-            </button>`
-          ).join(" ")}
+
+            </button>
+
+          `).join(" ")}
+
         </span>
+
       `;
 
-      $$("[data-open]",box).forEach(b=>
-        b.onclick=()=>openTerm(b.dataset.open)
-      );
+      $$("[data-open]",box).forEach(b=>{
+        b.onclick=()=>{
+          openTerm(b.dataset.open);
+        };
+      });
 
-    }else if(!list.length){
+    }
+
+    else if(!list.length){
 
       box.classList.remove("hidden");
 
       box.innerHTML=`
-        <strong>No exact match found.</strong>
+
+        <strong>
+          No exact match found.
+        </strong>
+
         <span>
           We could not find a close demo term for
           “${escapeHtml(state.query)}”.
           Try another keyword or browse by category.
         </span>
+
       `;
 
-    }else{
-      box.classList.add("hidden");
     }
 
-  }else{
-    box.classList.add("hidden");
+    else{
+
+      box.classList.add("hidden");
+
+    }
+
   }
+
+  else{
+
+    box.classList.add("hidden");
+
+  }
+
 }
 
+
+/* =========================
+   ESCAPE HTML
+   ========================= */
+
 function escapeHtml(s){
+
   return String(s).replace(
     /[&<>"']/g,
     c=>({
@@ -448,9 +1025,16 @@ function escapeHtml(s){
       "'":"&#039;"
     }[c])
   );
+
 }
 
+
+/* =========================
+   OPEN TERM
+   ========================= */
+
 function openTerm(id){
+
   const t=terms.find(x=>x.id===id);
 
   if(!t) return;
@@ -464,7 +1048,13 @@ function openTerm(id){
   location.hash="details";
 
   renderRecent();
+
 }
+
+
+/* =========================
+   DETAIL
+   ========================= */
 
 function renderDetail(t){
 
@@ -472,7 +1062,9 @@ function renderDetail(t){
     .map(id=>terms.find(x=>x.id===id))
     .filter(Boolean);
 
+
   $("#detailContent").innerHTML=`
+
     <article class="detail-shell">
 
       <div class="detail-hero">
@@ -481,8 +1073,12 @@ function renderDetail(t){
           ${t.category.toUpperCase()}
         </div>
 
-        <h1 class="detail-title" dir="rtl">
+        <h1
+          class="detail-title"
+          dir="rtl">
+
           ${t.ar}
+
         </h1>
 
         <div class="detail-english">
@@ -492,7 +1088,9 @@ function renderDetail(t){
         <div class="detail-actions">
 
           <button data-fav="${t.id}">
-            ${isFavorite(t.id)?"★ Saved":"☆ Save term"}
+            ${isFavorite(t.id)
+              ? "★ Saved"
+              : "☆ Save term"}
           </button>
 
           <button id="printBtn">
@@ -503,23 +1101,38 @@ function renderDetail(t){
 
       </div>
 
+
       <div class="detail-body">
 
         <div class="definition-tabs">
 
-          <button class="tab active" data-tab="simple">
+          <button
+            class="tab active"
+            data-tab="simple">
+
             Simple Definition
+
           </button>
 
-          <button class="tab" data-tab="expanded">
+          <button
+            class="tab"
+            data-tab="expanded">
+
             Expanded Definition
+
           </button>
 
         </div>
 
-        <div id="definitionText" class="definition">
+
+        <div
+          id="definitionText"
+          class="definition">
+
           ${t.short}
+
         </div>
+
 
         <div class="detail-columns">
 
@@ -532,14 +1145,23 @@ function renderDetail(t){
               </h3>
 
               <div class="keyword-list">
-                ${t.keywords.map(k=>
-                  `<span class="keyword">${k}</span>`
-                ).join("")}
+
+                ${t.keywords.map(k=>`
+
+                  <span class="keyword">
+                    ${k}
+                  </span>
+
+                `).join("")}
+
               </div>
 
             </div>
 
-            <div class="info-section" style="margin-top:25px">
+
+            <div
+              class="info-section"
+              style="margin-top:25px">
 
               <h3>
                 Related legal terms
@@ -547,17 +1169,24 @@ function renderDetail(t){
 
               <div class="related-list">
 
-                ${related.map(r=>
-                  `<button class="related-link" data-open="${r.id}">
+                ${related.map(r=>`
+
+                  <button
+                    class="related-link"
+                    data-open="${r.id}">
+
                     ${r.ar} · ${r.en}
-                  </button>`
-                ).join("")}
+
+                  </button>
+
+                `).join("")}
 
               </div>
 
             </div>
 
           </div>
+
 
           <div class="info-section">
 
@@ -566,34 +1195,49 @@ function renderDetail(t){
             </h3>
 
             <p class="term-short">
-              Related ELP content can be connected here in a future integrated version.
+              Related ELP content can be connected here
+              in a future integrated version.
             </p>
 
           </div>
 
         </div>
 
+
         <div class="disclaimer">
-          Prototype content only. Definitions are demo material for training and should not be presented as authoritative legal advice.
+
+          Prototype content only. Definitions are demo
+          material for training and should not be presented
+          as authoritative legal advice.
+
         </div>
 
       </div>
 
     </article>
+
   `;
 
-  $$("[data-fav]",$("#detailContent")).forEach(b=>{
-    b.onclick=()=>toggleFavorite(b.dataset.fav);
-  });
 
-  $("#printBtn").onclick=()=>window.print();
+  $$("[data-fav]",$("#detailContent"))
+    .forEach(b=>{
+      b.onclick=()=>{
+        toggleFavorite(b.dataset.fav);
+      };
+    });
+
+
+  $("#printBtn").onclick=()=>{
+    window.print();
+  };
+
 
   $$("[data-tab]").forEach(tab=>{
+
     tab.onclick=()=>{
 
-      $$("[data-tab]").forEach(x=>
-        x.classList.remove("active")
-      );
+      $$("[data-tab]")
+        .forEach(x=>x.classList.remove("active"));
 
       tab.classList.add("active");
 
@@ -601,45 +1245,75 @@ function renderDetail(t){
 
       el.classList.remove("arabic");
 
-      el.textContent=
+      el.textContent =
         tab.dataset.tab==="simple"
           ? t.short
           : t.full;
+
     };
+
   });
 
-  $$("[data-open]",$("#detailContent")).forEach(b=>{
-    b.onclick=()=>openTerm(b.dataset.open);
-  });
+
+  $$("[data-open]",$("#detailContent"))
+    .forEach(b=>{
+
+      b.onclick=()=>{
+        openTerm(b.dataset.open);
+      };
+
+    });
+
 }
+
+
+/* =========================
+   RECENT
+   ========================= */
 
 function renderRecent(){
 
   const list=getRecent();
 
-  $("#recentGrid").innerHTML=list.map(card).join("");
+  $("#recentGrid").innerHTML =
+    list.map(card).join("");
 
-  $("#emptyRecent").classList.toggle(
-    "hidden",
-    list.length>0
-  );
+  $("#emptyRecent")
+    .classList.toggle(
+      "hidden",
+      list.length>0
+    );
 
   bindCards();
+
 }
+
+
+/* =========================
+   FAVORITES
+   ========================= */
 
 function renderFavorites(){
 
   const list=getFavorites();
 
-  $("#favoritesGrid").innerHTML=list.map(card).join("");
+  $("#favoritesGrid").innerHTML =
+    list.map(card).join("");
 
-  $("#emptyFavorites").classList.toggle(
-    "hidden",
-    list.length>0
-  );
+  $("#emptyFavorites")
+    .classList.toggle(
+      "hidden",
+      list.length>0
+    );
 
   bindCards();
+
 }
+
+
+/* =========================
+   NAVIGATION
+   ========================= */
 
 function navigate(){
 
@@ -647,108 +1321,195 @@ function navigate(){
     location.hash.replace("#","") || "home";
 
   $$(".page-section").forEach(s=>{
+
     s.classList.toggle(
       "active",
       s.id===hash
     );
+
   });
 
+
   $$(".main-nav a").forEach(a=>{
+
     a.classList.toggle(
       "active",
       a.dataset.nav===hash
     );
+
   });
 
+
   if(hash==="dictionary"){
+
     renderFilters();
     renderResults();
+
   }
+
 
   if(hash==="recent"){
+
     renderRecent();
+
   }
 
+
   if(hash==="favorites"){
+
     renderFavorites();
+
   }
+
 
   window.scrollTo({
     top:0,
     behavior:"smooth"
   });
+
 }
+
+
+/* =========================
+   HERO SEARCH
+   ========================= */
 
 $("#heroSearchForm").onsubmit=e=>{
 
   e.preventDefault();
 
-  state.query=$("#heroSearch").value.trim();
+  state.query=
+    $("#heroSearch").value.trim();
 
-  state.category="All";
-  state.letter="All";
+  state.category="الكل";
+  state.letter="الكل";
 
-  $("#searchInput").value=state.query;
+  $("#searchInput").value=
+    state.query;
 
-  if(state.query){
+  /*
+   * Save exact term only
+   */
 
-    const found=terms.find(t=>
-      normalize(t.en)===normalize(state.query) ||
-      normalize(t.ar)===normalize(state.query)
-    );
+  const found=terms.find(t=>
 
-    if(found){
-      saveRecent(found.id);
-    }
+    normalize(t.en) === normalize(state.query)
+
+    ||
+
+    normalize(t.ar) === normalize(state.query)
+
+  );
+
+  if(found){
+
+    saveRecent(found.id);
+
   }
 
   location.hash="dictionary";
 
   renderFilters();
   renderResults();
+
 };
+
+
+/* =========================
+   DICTIONARY SEARCH
+   ========================= */
 
 $("#searchInput").oninput=e=>{
+
   state.query=e.target.value;
+
+  /*
+   * Search now includes:
+   * term
+   * category Arabic
+   * category English
+   * definitions
+   * keywords
+   */
+
   renderResults();
+
 };
 
+
+/* =========================
+   SORT
+   ========================= */
+
 $("#sortSelect").onchange=e=>{
+
   state.sort=e.target.value;
+
   renderResults();
+
 };
+
+
+/* =========================
+   CLEAR FILTERS
+   ========================= */
 
 $("#clearFilters").onclick=()=>{
 
   state.query="";
-  state.category="All";
-  state.letter="All";
+  state.category="الكل";
+  state.letter="الكل";
 
   $("#searchInput").value="";
 
   renderFilters();
   renderResults();
+
 };
 
-$$(".hint").forEach(h=>h.onclick=()=>{
 
-  $("#heroSearch").value=h.dataset.search;
+/* =========================
+   HERO HINTS
+   ========================= */
 
-  state.query=h.dataset.search;
-  state.category="All";
-  state.letter="All";
+$$(".hint").forEach(h=>{
 
-  $("#searchInput").value=state.query;
+  h.onclick=()=>{
 
-  location.hash="dictionary";
+    $("#heroSearch").value=
+      h.dataset.search;
 
-  renderFilters();
-  renderResults();
+    state.query=
+      h.dataset.search;
+
+    state.category="الكل";
+    state.letter="الكل";
+
+    $("#searchInput").value=
+      state.query;
+
+    location.hash="dictionary";
+
+    renderFilters();
+    renderResults();
+
+  };
+
 });
+
+
+/* =========================
+   BACK
+   ========================= */
 
 $("#backToResults").onclick=()=>{
   location.hash="dictionary";
 };
+
+
+/* =========================
+   DARK MODE
+   ========================= */
 
 $("#themeBtn").onclick=()=>{
 
@@ -760,13 +1521,53 @@ $("#themeBtn").onclick=()=>{
       ? "dark"
       : "light"
   );
+
 };
 
-if(localStorage.getItem("elpTheme")==="dark"){
+
+/* =========================
+   LANGUAGE BUTTON
+   ========================= */
+
+/*
+ * IMPORTANT:
+ * The AR button is intentionally disabled.
+ * The website remains in its original English UI
+ * while Arabic is the primary language for terms/categories.
+ */
+
+$("#languageBtn").onclick=()=>{
+
+  /*
+   * No language switching.
+   * UI remains unchanged.
+   */
+
+};
+
+
+/* =========================
+   INITIAL LOAD
+   ========================= */
+
+if(
+  localStorage.getItem("elpTheme")==="dark"
+){
+
   document.body.classList.add("dark");
+
 }
 
-window.addEventListener("hashchange",navigate);
+
+window.addEventListener(
+  "hashchange",
+  navigate
+);
+
+
+/* =========================
+   START APP
+   ========================= */
 
 renderCategoryCards();
 renderFeatured();
