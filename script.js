@@ -82,9 +82,67 @@ const terms = [
     full:"Legal duties owed by one party to another or imposed by law. An obligation may require a person or entity to give something, perform an act, or refrain from an act, with consequences determined by applicable law.",
     keywords:["واجبات","Duties","حق","Right"],
     related:["contract","liability","legal-entity"]
+  },
+
+  // NEW DEMO ENTRIES
+
+  {
+    id:"delegation", ar:"التفويض", en:"Delegation", category:"Administrative Law",
+    short:"The assignment of specific tasks or responsibilities to another party while the delegating party retains ultimate responsibility.",
+    full:"The act of assigning another party, such as an employee, agent, or subcontractor, to perform specific tasks, duties, or responsibilities on behalf of the delegating party, while the delegating party retains ultimate responsibility and accountability for the delegated work.",
+    keywords:["الإنابة","Authorization","التكليف","Assignment"],
+    related:["power-of-attorney","obligations","legal-entity"]
+  },
+  {
+    id:"quality-control", ar:"مراقبة الجودة", en:"Quality Control", category:"Commercial Law",
+    short:"The process of checking whether work complies with specified contractual standards and requirements.",
+    full:"The process of verifying that completed work complies with the specifications and standards set out in a contract through inspections, testing, and other control procedures, including identifying and addressing defects or non-compliance.",
+    keywords:["ضبط الجودة","Quality Assurance","التأكد من الجودة","Quality Verification"],
+    related:["contract","obligations","registration"]
+  },
+  {
+    id:"termination", ar:"فسخ العقد", en:"Termination", category:"Civil Law",
+    short:"The legal ending of a contract before its full execution, according to the contract and applicable law.",
+    full:"The legal ending of a contract before its full execution, whether by agreement of the parties or because of a breach of contractual obligations, in accordance with the terms of the contract and applicable law.",
+    keywords:["إنهاء العقد","Contract Termination","إنهاء التعاقد","Termination of Agreement"],
+    related:["contract","liability","obligations"]
+  },
+  {
+    id:"commercial-agent", ar:"وكيل تجاري", en:"Commercial Agent", category:"Commercial Law",
+    short:"An agent who represents a principal in commercial transactions, including sales and purchases.",
+    full:"A person or entity acting on behalf of a principal in commercial transactions, such as negotiating or carrying out sales and purchases, within the authority granted to the agent.",
+    keywords:["وكالة تجارية","Commercial Agency","سمسار","Broker"],
+    related:["contract","power-of-attorney","legal-entity"]
+  },
+  {
+    id:"duty-to-notify", ar:"واجب الإخطار", en:"Duty to Notify", category:"Commercial Law",
+    short:"An obligation to inform the relevant party of important information related to a legal or commercial relationship.",
+    full:"An obligation of a party, such as an agent, to inform the other party of important information relevant to the legal or commercial relationship, subject to the applicable agreement and legal rules.",
+    keywords:["الشفافية","Transparency","الإفصاح","Disclosure"],
+    related:["commercial-agent","obligations","contract"]
+  },
+  {
+    id:"confidentiality", ar:"السرية", en:"Confidentiality", category:"Civil Law",
+    short:"The obligation to protect confidential information from unauthorized disclosure or use.",
+    full:"An obligation to keep confidential information protected from unauthorized disclosure or use. The scope of confidentiality may depend on the agreement, the nature of the information, and applicable law.",
+    keywords:["واجب الولاء","Duty of Loyalty","علاقة محل الثقة","Fiduciary Relationship"],
+    related:["contract","obligations","commercial-agent"]
+  },
+  {
+    id:"contract-term", ar:"مدة العقد", en:"Contract Term", category:"Civil Law",
+    short:"The period during which a contract remains valid and its obligations apply.",
+    full:"The period during which a contract remains in force and the rights and obligations established by it generally apply, subject to its terms and applicable law.",
+    keywords:["تجديد العقد","Contract Renewal","انتهاء العقد","Contract Expiration","مدة الالتزام","Obligation Period"],
+    related:["contract","termination","obligations"]
+  },
+  {
+    id:"competent-jurisdiction", ar:"الاختصاص القضائي", en:"Competent Jurisdiction", category:"Administrative Law",
+    short:"The court or judicial authority legally competent to hear a particular dispute.",
+    full:"The court or judicial authority that has legal competence to hear and determine a particular dispute, based on applicable rules governing jurisdiction and the subject matter or circumstances of the case.",
+    keywords:["النزاع القضائي","Legal Dispute","مكان التقاضي","Litigation Venue","التحكيم الدولي","International Arbitration"],
+    related:["plaintiff","defendant","judgment"]
   }
 ];
-
 const state = {
   query:"",
   category:"All",
