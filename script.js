@@ -248,7 +248,7 @@ function renderFilters(){
     state.category=b.dataset.cat; state.letter="All"; renderFilters(); renderAlphabet(); renderResults();
   });
 
-  const letters = ["All",..."ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("")];
+ const letters = ["All","ا","ب","ت","ث","ج","ح","خ","د","ذ","ر","ز","س","ش","ص","ض","ط","ظ","ع","غ","ف","ق","ك","ل","م","ن","ه","و","ي"];
   $("#alphabet").innerHTML = letters.map(l=>
     `<button class="letter-btn ${state.letter===l?"active":""}" data-letter="${l}">${l}</button>`
   ).join("");
@@ -263,7 +263,7 @@ function renderAlphabet(){
 
 function matchesLetter(t){
   if(state.letter==="All") return true;
-  return t.en.toUpperCase().startsWith(state.letter);
+  return normalize(t.ar).startsWith(normalize(state.letter));
 }
 
 function filteredTerms(){
