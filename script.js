@@ -84,8 +84,6 @@ const terms = [
     related:["contract","liability","legal-entity"]
   },
 
-  // NEW DEMO ENTRIES
-
   {
     id:"delegation", ar:"التفويض", en:"Delegation", category:"Administrative Law",
     short:"The assignment of specific tasks or responsibilities to another party while the delegating party retains ultimate responsibility.",
@@ -143,6 +141,7 @@ const terms = [
     related:["plaintiff","defendant","judgment"]
   }
 ];
+
 const state = {
   query:"",
   category:"All",
@@ -164,6 +163,8 @@ function getCategories(){
 }
 
 function saveRecent(id){
+  if(!id) return;
+
   let list = JSON.parse(localStorage.getItem("elpRecent") || "[]");
   list = [id, ...list.filter(x=>x!==id)].slice(0,8);
   localStorage.setItem("elpRecent", JSON.stringify(list));
@@ -171,7 +172,8 @@ function saveRecent(id){
 
 function getRecent(){
   return JSON.parse(localStorage.getItem("elpRecent") || "[]")
-    .map(id=>terms.find(t=>t.id===id)).filter(Boolean);
+    .map(id=>terms.find(t=>t.id===id))
+    .filter(Boolean);
 }
 
 function getFavorites(){
@@ -186,11 +188,14 @@ function isFavorite(id){
 function toggleFavorite(id){
   let ids = JSON.parse(localStorage.getItem("elpFavorites") || "[]");
   ids = ids.includes(id) ? ids.filter(x=>x!==id) : [id,...ids];
+
   localStorage.setItem("elpFavorites", JSON.stringify(ids));
+
   renderResults();
   renderFeatured();
   renderRecent();
   renderFavorites();
+
   if(state.current) renderDetail(state.current);
 }
 
@@ -203,17 +208,26 @@ function card(t){
       </div>
       <span class="category-pill">${t.category}</span>
     </div>
+
     <p class="term-short">${t.short}</p>
+
     <div class="card-actions">
       <button class="open-term" data-open="${t.id}">View full definition →</button>
-      <button class="star ${isFavorite(t.id) ? "saved":""}" data-fav="${t.id}" title="Save term">${isFavorite(t.id) ? "★":"☆"}</button>
+      <button class="star ${isFavorite(t.id) ? "saved":""}" data-fav="${t.id}" title="Save term">
+        ${isFavorite(t.id) ? "★":"☆"}
+      </button>
     </div>
   </article>`;
 }
 
 function bindCards(){
-  $$("[data-open]").forEach(btn=>btn.onclick=()=>openTerm(btn.dataset.open));
-  $$("[data-fav]").forEach(btn=>btn.onclick=()=>toggleFavorite(btn.dataset.fav));
+  $$("[data-open]").forEach(btn=>{
+    btn.onclick=()=>openTerm(btn.dataset.open);
+  });
+
+  $$("[data-fav]").forEach(btn=>{
+    btn.onclick=()=>toggleFavorite(btn.dataset.fav);
+  });
 }
 
 function renderCategoryCards(){
@@ -221,17 +235,26 @@ function renderCategoryCards(){
     ["Commercial Law","01","Companies, registration & business"],
     ["Civil Law","02","Contracts, duties & liability"],
     ["Procedural Law","03","Claims, courts & evidence"],
-    ["Tax Law","04","Tax administration & obligations"]
+    ["Tax Law","04","Tax administration & obligations"],
+    ["Administrative Law","05","Public administration & authority"]
   ];
+
   $("#categoryCards").innerHTML = labels.map(([name,note,desc])=>`
     <div class="category-card" data-category-card="${name}">
       <div class="category-icon">${note}</div>
-      <h3>${name}</h3><p>${desc}</p>
-    </div>`).join("");
+      <h3>${name}</h3>
+      <p>${desc}</p>
+    </div>
+  `).join("");
+
   $$("[data-category-card]").forEach(c=>c.onclick=()=>{
-    state.category=c.dataset.categoryCard; state.letter="All"; state.query="";
+    state.category=c.dataset.categoryCard;
+    state.letter="All";
+    state.query="";
     $("#searchInput").value="";
-    location.hash="dictionary"; renderFilters(); renderResults();
+    location.hash="dictionary";
+    renderFilters();
+    renderResults();
   });
 }
 
@@ -244,194 +267,511 @@ function renderFilters(){
   $("#categoryFilters").innerHTML = getCategories().map(c=>
     `<button class="cat-btn ${state.category===c?"active":""}" data-cat="${c}">${c}</button>`
   ).join("");
+
   $$("[data-cat]").forEach(b=>b.onclick=()=>{
-    state.category=b.dataset.cat; state.letter="All"; renderFilters(); renderAlphabet(); renderResults();
+    state.category=b.dataset.cat;
+    state.letter="All";
+    renderFilters();
+    renderResults();
   });
 
- const letters = ["All","ا","ب","ت","ث","ج","ح","خ","د","ذ","ر","ز","س","ش","ص","ض","ط","ظ","ع","غ","ف","ق","ك","ل","م","ن","ه","و","ي"];
+  const letters = [
+    "All",
+    "ا","ب","ت","ث","ج","ح","خ",
+    "د","ذ","ر","ز","س","ش","ص","ض",
+    "ط","ظ","ع","غ","ف","ق","ك","ل",
+    "م","ن","ه","و","ي"
+  ];
+
   $("#alphabet").innerHTML = letters.map(l=>
     `<button class="letter-btn ${state.letter===l?"active":""}" data-letter="${l}">${l}</button>`
   ).join("");
+
   $$("[data-letter]").forEach(b=>b.onclick=()=>{
-    state.letter=b.dataset.letter; renderAlphabet(); renderResults();
+    state.letter=b.dataset.letter;
+    renderAlphabet();
+    renderResults();
   });
 }
 
 function renderAlphabet(){
-  $$(".letter-btn").forEach(b=>b.classList.toggle("active", b.dataset.letter===state.letter));
+  $$(".letter-btn").forEach(b=>{
+    b.classList.toggle("active",b.dataset.letter===state.letter);
+  });
 }
 
 function matchesLetter(t){
   if(state.letter==="All") return true;
+
   return normalize(t.ar).startsWith(normalize(state.letter));
 }
 
 function filteredTerms(){
   const q=normalize(state.query);
+
   let list=terms.filter(t=>{
-    const hay=[t.ar,t.en,t.short,t.full,...t.keywords].map(normalize).join(" ");
+    const hay=[
+      t.ar,
+      t.en,
+      t.short,
+      t.full,
+      ...t.keywords
+    ].map(normalize).join(" ");
+
     return (!q || hay.includes(q)) &&
       (state.category==="All" || t.category===state.category) &&
       matchesLetter(t);
   });
+
   list.sort((a,b)=>{
-    const x=a.en.toLowerCase(), y=b.en.toLowerCase();
-    return state.sort==="az" ? x.localeCompare(y) : y.localeCompare(x);
+    const x=a.en.toLowerCase();
+    const y=b.en.toLowerCase();
+
+    return state.sort==="az"
+      ? x.localeCompare(y)
+      : y.localeCompare(x);
   });
+
   return list;
 }
 
 function similarTerms(q){
   const nq=normalize(q);
+
   if(!nq) return [];
+
   const tokens=nq.split(/\s+/).filter(Boolean);
+
   return terms.map(t=>{
-    const hay=normalize([t.ar,t.en,...t.keywords].join(" "));
+    const hay=normalize([
+      t.ar,
+      t.en,
+      ...t.keywords
+    ].join(" "));
+
     let score=0;
-    tokens.forEach(tok=>{if(hay.includes(tok)) score+=2;});
+
+    tokens.forEach(tok=>{
+      if(hay.includes(tok)) score+=2;
+    });
+
     if(normalize(t.en).startsWith(nq)) score+=3;
+
     return {t,score};
-  }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,4).map(x=>x.t);
+  })
+  .filter(x=>x.score>0)
+  .sort((a,b)=>b.score-a.score)
+  .slice(0,4)
+  .map(x=>x.t);
 }
 
 function renderResults(){
   const list=filteredTerms();
-  $("#resultCount").textContent=`${list.length} term${list.length===1?"":"s"}`;
+
+  $("#resultCount").textContent=
+    `${list.length} term${list.length===1?"":"s"}`;
+
   $("#activeFilterText").textContent=[
     state.category!=="All"?state.category:"",
     state.letter!=="All"?`Letter ${state.letter}`:"",
     state.query?`Search: "${state.query}"`:""
-  ].filter(Boolean).join(" • ");
+  ]
+  .filter(Boolean)
+  .join(" • ");
 
   $("#resultsGrid").innerHTML=list.map(card).join("");
+
   bindCards();
 
-  const exact = terms.some(t=>normalize(t.en)===normalize(state.query) || normalize(t.ar)===normalize(state.query));
+  const exact=terms.some(t=>
+    normalize(t.en)===normalize(state.query) ||
+    normalize(t.ar)===normalize(state.query)
+  );
+
   const box=$("#noExactMatch");
+
   if(state.query && !exact){
+
     const similar=similarTerms(state.query);
+
     if(similar.length){
+
       box.classList.remove("hidden");
-      box.innerHTML=`<strong>No exact match found.</strong><span>Here are some terms that may be related to “${escapeHtml(state.query)}”: ${similar.map(t=>`<button class="related-link" data-open="${t.id}">${escapeHtml(t.en)}</button>`).join(" ")}</span>`;
-      $$("[data-open]",box).forEach(b=>b.onclick=()=>openTerm(b.dataset.open));
+
+      box.innerHTML=`
+        <strong>No exact match found.</strong>
+        <span>
+          Here are some terms that may be related to
+          “${escapeHtml(state.query)}”:
+          ${similar.map(t=>
+            `<button class="related-link" data-open="${t.id}">
+              ${escapeHtml(t.en)}
+            </button>`
+          ).join(" ")}
+        </span>
+      `;
+
+      $$("[data-open]",box).forEach(b=>
+        b.onclick=()=>openTerm(b.dataset.open)
+      );
+
     }else if(!list.length){
+
       box.classList.remove("hidden");
-      box.innerHTML=`<strong>No exact match found.</strong><span>We could not find a close demo term for “${escapeHtml(state.query)}”. Try another keyword or browse by category.</span>`;
-    }else box.classList.add("hidden");
-  }else box.classList.add("hidden");
+
+      box.innerHTML=`
+        <strong>No exact match found.</strong>
+        <span>
+          We could not find a close demo term for
+          “${escapeHtml(state.query)}”.
+          Try another keyword or browse by category.
+        </span>
+      `;
+
+    }else{
+      box.classList.add("hidden");
+    }
+
+  }else{
+    box.classList.add("hidden");
+  }
 }
 
 function escapeHtml(s){
-  return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#039;"}[c]));
+  return String(s).replace(
+    /[&<>"']/g,
+    c=>({
+      "&":"&amp;",
+      "<":"&lt;",
+      ">":"&gt;",
+      "\"":"&quot;",
+      "'":"&#039;"
+    }[c])
+  );
 }
 
 function openTerm(id){
-  const t=terms.find(x=>x.id===id); if(!t)return;
-  state.current=t; saveRecent(id); renderDetail(t); location.hash="details";
+  const t=terms.find(x=>x.id===id);
+
+  if(!t) return;
+
+  state.current=t;
+
+  saveRecent(id);
+
+  renderDetail(t);
+
+  location.hash="details";
+
   renderRecent();
 }
 
 function renderDetail(t){
-  const related=t.related.map(id=>terms.find(x=>x.id===id)).filter(Boolean);
+
+  const related=t.related
+    .map(id=>terms.find(x=>x.id===id))
+    .filter(Boolean);
+
   $("#detailContent").innerHTML=`
     <article class="detail-shell">
+
       <div class="detail-hero">
-        <div class="detail-category">${t.category.toUpperCase()}</div>
-        <h1 class="detail-title" dir="rtl">${t.ar}</h1>
-        <div class="detail-english">${t.en}</div>
+
+        <div class="detail-category">
+          ${t.category.toUpperCase()}
+        </div>
+
+        <h1 class="detail-title" dir="rtl">
+          ${t.ar}
+        </h1>
+
+        <div class="detail-english">
+          ${t.en}
+        </div>
+
         <div class="detail-actions">
-          <button data-fav="${t.id}">${isFavorite(t.id)?"★ Saved":"☆ Save term"}</button>
-          <button id="printBtn">Print</button>
+
+          <button data-fav="${t.id}">
+            ${isFavorite(t.id)?"★ Saved":"☆ Save term"}
+          </button>
+
+          <button id="printBtn">
+            Print
+          </button>
+
         </div>
+
       </div>
+
       <div class="detail-body">
+
         <div class="definition-tabs">
-          <button class="tab active" data-tab="simple">Simple Definition</button>
-          <button class="tab" data-tab="expanded">Expanded Definition</button>
+
+          <button class="tab active" data-tab="simple">
+            Simple Definition
+          </button>
+
+          <button class="tab" data-tab="expanded">
+            Expanded Definition
+          </button>
+
         </div>
-        <div id="definitionText" class="definition">${t.short}</div>
+
+        <div id="definitionText" class="definition">
+          ${t.short}
+        </div>
 
         <div class="detail-columns">
+
           <div>
+
             <div class="info-section">
-              <h3>Keywords & synonyms</h3>
-              <div class="keyword-list">${t.keywords.map(k=>`<span class="keyword">${k}</span>`).join("")}</div>
+
+              <h3>
+                Keywords & synonyms
+              </h3>
+
+              <div class="keyword-list">
+                ${t.keywords.map(k=>
+                  `<span class="keyword">${k}</span>`
+                ).join("")}
+              </div>
+
             </div>
+
             <div class="info-section" style="margin-top:25px">
-              <h3>Related legal terms</h3>
-              <div class="related-list">${related.map(r=>`<button class="related-link" data-open="${r.id}">${r.ar} · ${r.en}</button>`).join("")}</div>
+
+              <h3>
+                Related legal terms
+              </h3>
+
+              <div class="related-list">
+
+                ${related.map(r=>
+                  `<button class="related-link" data-open="${r.id}">
+                    ${r.ar} · ${r.en}
+                  </button>`
+                ).join("")}
+
+              </div>
+
             </div>
+
           </div>
+
           <div class="info-section">
-            <h3>ELP connection</h3>
-            <p class="term-short">Related ELP content can be connected here in a future integrated version.</p>
+
+            <h3>
+              ELP connection
+            </h3>
+
+            <p class="term-short">
+              Related ELP content can be connected here in a future integrated version.
+            </p>
+
           </div>
+
         </div>
-        <div class="disclaimer">Prototype content only. Definitions are demo material for training and should not be presented as authoritative legal advice.</div>
+
+        <div class="disclaimer">
+          Prototype content only. Definitions are demo material for training and should not be presented as authoritative legal advice.
+        </div>
+
       </div>
-    </article>`;
-  $$("[data-fav]",$("#detailContent")).forEach(b=>b.onclick=()=>toggleFavorite(b.dataset.fav));
-  $("#printBtn").onclick=()=>window.print();
-  $$("[data-tab]").forEach(tab=>tab.onclick=()=>{
-    $$("[data-tab]").forEach(x=>x.classList.remove("active")); tab.classList.add("active");
-    const el=$("#definitionText"); el.classList.remove("arabic");
-    el.textContent=tab.dataset.tab==="simple"?t.short:t.full;
+
+    </article>
+  `;
+
+  $$("[data-fav]",$("#detailContent")).forEach(b=>{
+    b.onclick=()=>toggleFavorite(b.dataset.fav);
   });
-  $$("[data-open]",$("#detailContent")).forEach(b=>b.onclick=()=>openTerm(b.dataset.open));
+
+  $("#printBtn").onclick=()=>window.print();
+
+  $$("[data-tab]").forEach(tab=>{
+    tab.onclick=()=>{
+
+      $$("[data-tab]").forEach(x=>
+        x.classList.remove("active")
+      );
+
+      tab.classList.add("active");
+
+      const el=$("#definitionText");
+
+      el.classList.remove("arabic");
+
+      el.textContent=
+        tab.dataset.tab==="simple"
+          ? t.short
+          : t.full;
+    };
+  });
+
+  $$("[data-open]",$("#detailContent")).forEach(b=>{
+    b.onclick=()=>openTerm(b.dataset.open);
+  });
 }
 
 function renderRecent(){
+
   const list=getRecent();
+
   $("#recentGrid").innerHTML=list.map(card).join("");
-  $("#emptyRecent").classList.toggle("hidden",list.length>0);
+
+  $("#emptyRecent").classList.toggle(
+    "hidden",
+    list.length>0
+  );
+
   bindCards();
 }
+
 function renderFavorites(){
+
   const list=getFavorites();
+
   $("#favoritesGrid").innerHTML=list.map(card).join("");
-  $("#emptyFavorites").classList.toggle("hidden",list.length>0);
+
+  $("#emptyFavorites").classList.toggle(
+    "hidden",
+    list.length>0
+  );
+
   bindCards();
 }
 
 function navigate(){
-  const hash=location.hash.replace("#","")||"home";
-  $$(".page-section").forEach(s=>s.classList.toggle("active",s.id===hash));
-  $$(".main-nav a").forEach(a=>a.classList.toggle("active",a.dataset.nav===hash));
-  if(hash==="dictionary"){renderFilters();renderResults();}
-  if(hash==="recent")renderRecent();
-  if(hash==="favorites")renderFavorites();
-  window.scrollTo({top:0,behavior:"smooth"});
+
+  const hash=
+    location.hash.replace("#","") || "home";
+
+  $$(".page-section").forEach(s=>{
+    s.classList.toggle(
+      "active",
+      s.id===hash
+    );
+  });
+
+  $$(".main-nav a").forEach(a=>{
+    a.classList.toggle(
+      "active",
+      a.dataset.nav===hash
+    );
+  });
+
+  if(hash==="dictionary"){
+    renderFilters();
+    renderResults();
+  }
+
+  if(hash==="recent"){
+    renderRecent();
+  }
+
+  if(hash==="favorites"){
+    renderFavorites();
+  }
+
+  window.scrollTo({
+    top:0,
+    behavior:"smooth"
+  });
 }
 
 $("#heroSearchForm").onsubmit=e=>{
+
   e.preventDefault();
-  state.query=$("#heroSearch").value.trim(); state.category="All"; state.letter="All";
+
+  state.query=$("#heroSearch").value.trim();
+
+  state.category="All";
+  state.letter="All";
+
   $("#searchInput").value=state.query;
-  if(state.query) saveRecent(terms.find(t=>normalize(t.en)===normalize(state.query) || normalize(t.ar)===normalize(state.query))?.id || "");
-  location.hash="dictionary"; renderFilters(); renderResults();
-};
-$("#searchInput").oninput=e=>{
-  state.query=e.target.value; renderResults();
-};
-$("#sortSelect").onchange=e=>{state.sort=e.target.value;renderResults()};
-$("#clearFilters").onclick=()=>{
-  state.query="";state.category="All";state.letter="All";$("#searchInput").value="";renderFilters();renderResults();
-};
-$$(".hint").forEach(h=>h.onclick=()=>{
-  $("#heroSearch").value=h.dataset.search;
-  state.query=h.dataset.search; state.category="All";state.letter="All";
-  $("#searchInput").value=state.query;location.hash="dictionary";renderFilters();renderResults();
-});
-$("#backToResults").onclick=()=>location.hash="dictionary";
-$("#themeBtn").onclick=()=>{
-  document.body.classList.toggle("dark");
-  localStorage.setItem("elpTheme",document.body.classList.contains("dark")?"dark":"light");
-};
-$("#languageBtn").onclick=()=>{
-  document.body.classList.toggle("rtl");
-  $("#languageBtn").textContent=document.body.classList.contains("rtl")?"EN":"AR";
+
+  if(state.query){
+
+    const found=terms.find(t=>
+      normalize(t.en)===normalize(state.query) ||
+      normalize(t.ar)===normalize(state.query)
+    );
+
+    if(found){
+      saveRecent(found.id);
+    }
+  }
+
+  location.hash="dictionary";
+
+  renderFilters();
+  renderResults();
 };
 
-if(localStorage.getItem("elpTheme")==="dark")document.body.classList.add("dark");
+$("#searchInput").oninput=e=>{
+  state.query=e.target.value;
+  renderResults();
+};
+
+$("#sortSelect").onchange=e=>{
+  state.sort=e.target.value;
+  renderResults();
+};
+
+$("#clearFilters").onclick=()=>{
+
+  state.query="";
+  state.category="All";
+  state.letter="All";
+
+  $("#searchInput").value="";
+
+  renderFilters();
+  renderResults();
+};
+
+$$(".hint").forEach(h=>h.onclick=()=>{
+
+  $("#heroSearch").value=h.dataset.search;
+
+  state.query=h.dataset.search;
+  state.category="All";
+  state.letter="All";
+
+  $("#searchInput").value=state.query;
+
+  location.hash="dictionary";
+
+  renderFilters();
+  renderResults();
+});
+
+$("#backToResults").onclick=()=>{
+  location.hash="dictionary";
+};
+
+$("#themeBtn").onclick=()=>{
+
+  document.body.classList.toggle("dark");
+
+  localStorage.setItem(
+    "elpTheme",
+    document.body.classList.contains("dark")
+      ? "dark"
+      : "light"
+  );
+};
+
+if(localStorage.getItem("elpTheme")==="dark"){
+  document.body.classList.add("dark");
+}
+
 window.addEventListener("hashchange",navigate);
-renderCategoryCards();renderFeatured();renderFilters();renderResults();renderRecent();renderFavorites();navigate();
+
+renderCategoryCards();
+renderFeatured();
+renderFilters();
+renderResults();
+renderRecent();
+renderFavorites();
+navigate();
