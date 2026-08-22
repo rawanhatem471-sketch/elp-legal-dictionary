@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ELP Legal Dictionary | Egyptian Legal Portal</title>
+  <meta name="description" content="ELP Legal Dictionary front-end prototype">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="prototype-banner">
+    <span>Prototype for training — demo dictionary content is not authoritative legal advice.</span>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#home" aria-label="ELP Legal Dictionary home">
+        <div class="brand-mark">ELP</div>
+        <div>
+          <strong>Legal Dictionary</strong>
+          <span>Egyptian Legal Portal</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#dictionary" data-nav="dictionary">Dictionary</a>
+        <a href="#recent" data-nav="recent">Recently Searched</a>
+        <a href="#favorites" data-nav="favorites">Saved</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="languageBtn" title="Switch language">AR</button>
+        <button class="icon-btn" id="themeBtn" title="Toggle dark/light mode">◐</button>
+        <a class="portal-link" href="https://elpai.idsc.gov.eg/" target="_blank" rel="noopener">
+          Open ELP <span>↗</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section id="home" class="page-section active">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">ELP / KNOWLEDGE SERVICES</span>
+          <h1>Find the legal term.<br><em>Understand it clearly.</em></h1>
+          <p>Search Egyptian legal terminology in Arabic and English, browse by letter or legal category, and explore connected concepts.</p>
+
+          <form class="hero-search" id="heroSearchForm">
+            <span class="search-icon">⌕</span>
+            <input id="heroSearch" type="search" placeholder="Search a legal term, keyword or English equivalent..." autocomplete="off">
+            <button type="submit">Search</button>
+          </form>
+
+          <div class="hero-hints">
+            <span>Try:</span>
+            <button class="hint" data-search="الكيان القانوني">الكيان القانوني</button>
+            <button class="hint" data-search="Tax Card">Tax Card</button>
+            <button class="hint" data-search="contract">contract</button>
+          </div>
+        </div>
+
+        <div class="hero-panel">
+          <div class="panel-top">
+            <span>DICTIONARY</span>
+            <span class="status-dot">LIVE DEMO</span>
+          </div>
+          <div class="panel-number">10+</div>
+          <p>demo legal terms</p>
+          <div class="mini-stats">
+            <div><strong>AR</strong><span>Arabic</span></div>
+            <div><strong>EN</strong><span>English</span></div>
+            <div><strong>A–Z</strong><span>Browse</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="home-grid container">
+        <section class="section-block">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">EXPLORE</span>
+              <h2>Browse the dictionary</h2>
+            </div>
+            <a href="#dictionary">View all terms →</a>
+          </div>
+
+          <div class="category-grid" id="categoryCards"></div>
+        </section>
+
+        <section class="section-block">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">DISCOVER</span>
+              <h2>Featured terms</h2>
+            </div>
+          </div>
+          <div class="term-grid" id="featuredTerms"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- DICTIONARY / RESULTS -->
+    <section id="dictionary" class="page-section">
+      <div class="page-head container">
+        <div>
+          <span class="eyebrow">ELP LEGAL DICTIONARY</span>
+          <h1>Search & browse</h1>
+          <p>Use live search, alphabet browsing, or legal categories to narrow the results.</p>
+        </div>
+      </div>
+
+      <div class="container dictionary-layout">
+        <aside class="filters">
+          <div class="filter-card">
+            <label for="searchInput">Keyword search</label>
+            <div class="search-box">
+              <span>⌕</span>
+              <input id="searchInput" type="search" placeholder="Search terms..." autocomplete="off">
+            </div>
+          </div>
+
+          <div class="filter-card">
+            <div class="filter-title">
+              <span>Legal category</span>
+              <button id="clearFilters">Clear</button>
+            </div>
+            <div id="categoryFilters" class="category-filters"></div>
+          </div>
+
+          <div class="filter-card">
+            <div class="filter-title"><span>Browse by letter</span></div>
+            <div class="alphabet" id="alphabet"></div>
+          </div>
+        </aside>
+
+        <section class="results-area">
+          <div class="results-toolbar">
+            <div>
+              <strong id="resultCount">0 terms</strong>
+              <span id="activeFilterText"></span>
+            </div>
+            <select id="sortSelect" aria-label="Sort results">
+              <option value="az">A–Z</option>
+              <option value="za">Z–A</option>
+            </select>
+          </div>
+
+          <div id="noExactMatch" class="no-match hidden"></div>
+          <div id="resultsGrid" class="term-grid"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- DETAIL -->
+    <section id="details" class="page-section">
+      <div class="container detail-page">
+        <button class="back-btn" id="backToResults">← Back to results</button>
+        <div id="detailContent"></div>
+      </div>
+    </section>
+
+    <!-- RECENT -->
+    <section id="recent" class="page-section">
+      <div class="container simple-page">
+        <span class="eyebrow">YOUR ACTIVITY</span>
+        <h1>Recently searched</h1>
+        <p class="lead">Return quickly to terms you searched for or opened.</p>
+        <div id="recentGrid" class="term-grid"></div>
+        <div id="emptyRecent" class="empty-state hidden">
+          <div class="empty-icon">↺</div>
+          <h3>No recent terms yet</h3>
+          <p>Search for a term and it will appear here.</p>
+          <a class="primary-btn" href="#dictionary">Browse dictionary</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAVORITES -->
+    <section id="favorites" class="page-section">
+      <div class="container simple-page">
+        <span class="eyebrow">YOUR SAVED TERMS</span>
+        <h1>Saved terms</h1>
+        <p class="lead">Keep useful terms available for quick reference.</p>
+        <div id="favoritesGrid" class="term-grid"></div>
+        <div id="emptyFavorites" class="empty-state hidden">
+          <div class="empty-icon">☆</div>
+          <h3>No saved terms yet</h3>
+          <p>Use the star on any term to save it.</p>
+          <a class="primary-btn" href="#dictionary">Browse dictionary</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">ELP <span>Legal Dictionary</span></div>
+        <p>Supporting the Egyptian Legal Portal with a clear legal terminology experience.</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://elpai.idsc.gov.eg/" target="_blank" rel="noopener">Egyptian Legal Portal ↗</a>
+        <span>Prototype • 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
